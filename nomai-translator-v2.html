@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111713">
+<title>Nomai Translator · Hearthian Field Equipment</title>
+<script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.1.4/dist/mindar-image.prod.js"></script>
+<script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.1.4/dist/mindar-image-aframe.prod.js"></script>
+<style>
+:root{color-scheme:dark;--ink:#e8ddc4;--muted:#a69c83;--amber:#e5a34e;--amber2:#f4c77e;--rust:#a85c35;--panel:rgba(22,27,23,.94);--edge:rgba(221,157,78,.48)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111713;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+body{background:radial-gradient(ellipse at 50% 38%,#293128 0%,#171e19 48%,#0d120f 100%)}
+#scene-wrap{position:fixed;top:0;left:0;right:0;height:50vh;height:50dvh;overflow:hidden}
+a-scene{position:absolute;inset:0;width:100%;height:100%}
+a-scene canvas{display:block}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+header{position:fixed;z-index:4;top:0;left:0;right:0;height:105px;text-align:center;padding:max(12px,env(safe-area-inset-top)) 18px 12px;background:linear-gradient(#101611ed,transparent);pointer-events:none}
+.eyebrow{font:10px/1.5 monospace;letter-spacing:.24em;color:var(--amber);text-transform:uppercase}
+h1{font-weight:normal;font-size:clamp(24px,6vw,34px);letter-spacing:.12em;margin:5px 0 2px;color:#f0dfbf}
+.subtitle{font:10px monospace;letter-spacing:.15em;color:var(--muted)}
+.corner{position:fixed;z-index:3;top:105px;left:17px;color:#d5a365b0;font:9px monospace;letter-spacing:.13em}
+.scan-frame{position:fixed;z-index:2;left:50%;top:25vh;top:25dvh;transform:translate(-50%,-50%);width:min(70vw,330px);aspect-ratio:1.35;border:1px solid #dfa65c70;border-radius:50% / 18%;pointer-events:none;box-shadow:0 0 35px #d78b3520,inset 0 0 28px #d78b3510}
+.scan-frame.hidden{display:none}
+.scan-frame:before,.scan-frame:after{content:"";position:absolute;width:27px;height:27px;border-color:var(--amber2);border-style:solid}
+.scan-frame:before{top:-2px;left:-2px;border-width:2px 0 0 2px}
+.scan-frame:after{bottom:-2px;right:-2px;border-width:0 2px 2px 0}
+.hud{position:fixed;z-index:5;left:0;right:0;top:50vh;top:50dvh;bottom:0;max-width:none;margin:0;padding:clamp(12px,2.5vh,22px) 17px max(12px,env(safe-area-inset-bottom));overflow-y:auto;border:1px solid var(--edge);border-radius:4px;background:var(--panel);box-shadow:0 12px 50px #0009,inset 0 0 35px #d88a3510;backdrop-filter:blur(14px)}
+.hud:before{content:"";position:absolute;inset:5px;border:1px solid #dba45a20;pointer-events:none}
+.status{font:10px monospace;letter-spacing:.18em;color:var(--amber);text-transform:uppercase}
+.message-title{font-size:18px;font-weight:normal;letter-spacing:.04em;color:#f1d5a5;margin:7px 0 8px}
+#message{font-size:16px;line-height:1.55;min-height:48px;margin:0;color:#eee5d3;white-space:pre-wrap}
+#message .word{opacity:0;display:inline-block;animation:wordIn .22s ease forwards}
+@keyframes wordIn{to{opacity:1}}
+.controls{display:flex;gap:9px;margin-top:13px}
+button{font:10px monospace;letter-spacing:.13em;text-transform:uppercase;color:#f2e5cc;border:1px solid #b77d3e;background:linear-gradient(180deg,#59452d,#342b20);border-radius:2px;padding:12px 14px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#start-button{flex:1}
+#stop-button{background:#20251f;border-color:#76684e}
+.hint{margin-top:9px;font:10px/1.5 monospace;color:var(--muted)}
+#inscription-panel{display:none;margin:10px 0 8px;padding:4px 0 0;border-top:1px solid #d59a4b35}
+#inscription-panel.visible{display:block}
+#nomai-svg{display:block;width:100%;height:clamp(72px,15vh,118px);overflow:visible}
+.nomai-path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.1;filter:drop-shadow(0 0 3px #d88d4b60);stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drawPath 1.65s ease-out forwards}
+.nomai-main{stroke:#e5ad65}.nomai-branch{stroke:#bd7545}.nomai-sub{stroke:#e6c18b;stroke-width:1.55}
+@keyframes drawPath{to{stroke-dashoffset:0}}
+@media(min-width:760px){.hud{left:0;right:0;top:50vh;bottom:0}.scan-frame{top:25vh}.corner{top:105px}}
+@media(max-height:700px){header{height:88px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}.corner{top:88px}.scan-frame{top:25vh;width:min(54vw,270px)}.hud{padding:9px 14px max(10px,env(safe-area-inset-bottom))}.message-title{margin:4px 0}.hint{margin-top:6px}#nomai-svg{height:65px}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header>
+  <div class="eyebrow">Outer Wilds Ventures · Field Equipment</div>
+  <h1>NOMAI TRANSLATOR</h1>
+  <div class="subtitle">ANCIENT TEXT TRANSLATION DEVICE</div>
+</header>
+<div class="corner">HEARTHIAN EXPEDITION // ARRAY 01–10</div>
+<div id="scene-wrap">
+  <a-scene id="ar-scene"
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: #scanning; uiLoading: #loading; maxTrack: 1"
+    color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-entity id="target-0" mindar-image-target="targetIndex: 0"></a-entity>
+    <a-entity id="target-1" mindar-image-target="targetIndex: 1"></a-entity>
+    <a-entity id="target-2" mindar-image-target="targetIndex: 2"></a-entity>
+    <a-entity id="target-3" mindar-image-target="targetIndex: 3"></a-entity>
+    <a-entity id="target-4" mindar-image-target="targetIndex: 4"></a-entity>
+    <a-entity id="target-5" mindar-image-target="targetIndex: 5"></a-entity>
+    <a-entity id="target-6" mindar-image-target="targetIndex: 6"></a-entity>
+    <a-entity id="target-7" mindar-image-target="targetIndex: 7"></a-entity>
+    <a-entity id="target-8" mindar-image-target="targetIndex: 8"></a-entity>
+    <a-entity id="target-9" mindar-image-target="targetIndex: 9"></a-entity>
+  </a-scene>
+</div>
+<div class="scan-frame" id="scan-frame"></div>
+<section class="hud" aria-live="polite">
+  <div class="status" id="status">SYSTEM STANDBY</div>
+  <h2 class="message-title" id="message-title">Awaiting image signal</h2>
+  <div id="inscription-panel"><svg id="nomai-svg" viewBox="0 0 520 170" role="img" aria-label="Animated Nomai-style spiral inscription"></svg></div>
+  <p id="message">Activate the translator, then point the camera at a Nomai inscription.</p>
+  <div class="controls">
+    <button id="start-button">Activate translator</button>
+    <button id="stop-button" disabled>Stop</button>
+  </div>
+  <div class="hint" id="hint">Hold the image steady in good light. Avoid glare and glossy prints.</div>
+</section>
+<script>
+// The order here must match the image order used to compile targets.mind.
+const transmissions = [
+  {title:"TRANSMISSION 01",text:"A signal has been detected. The expedition begins here."},
+  {title:"TRANSMISSION 02",text:"The records mention an object recovered during the Interloper expedition."},
+  {title:"TRANSMISSION 03",text:"Its construction is unfamiliar. No Hearthian archive contains a matching design."},
+  {title:"TRANSMISSION 04",text:"A set of instructions was found beside the object, but its language is unknown."},
+  {title:"TRANSMISSION 05",text:"The symbols may be readable to someone from the civilisation that created it."},
+  {title:"TRANSMISSION 06",text:"We require an outside specialist. Someone with patience and an inventive mind."},
+  {title:"TRANSMISSION 07",text:"The diagrams show several components. Their arrangement appears to matter."},
+  {title:"TRANSMISSION 08",text:"Perhaps the object was never meant to be used before it was assembled."},
+  {title:"TRANSMISSION 09",text:"The final instruction is incomplete. Find the artefact to continue the investigation."},
+  {title:"TRANSMISSION 10",text:"Coordinates confirmed. Your next destination is waiting."}
+];
+const statusEl=document.getElementById("status"),titleEl=document.getElementById("message-title"),
+messageEl=document.getElementById("message"),hintEl=document.getElementById("hint"),
+startButton=document.getElementById("start-button"),stopButton=document.getElementById("stop-button"),
+scanFrame=document.getElementById("scan-frame"),sceneEl=document.getElementById("ar-scene"),
+inscriptionPanel=document.getElementById("inscription-panel"),nomaiSvg=document.getElementById("nomai-svg");
+let activeTarget=null,scannerStarted=false,typingTimer=null,decodeTimer=null;
+
+function clearAnimations(){if(typingTimer)clearTimeout(typingTimer);if(decodeTimer)clearTimeout(decodeTimer);typingTimer=null;decodeTimer=null}
+function revealWords(text){
+  clearAnimations();messageEl.textContent="";
+  const words=text.split(/\s+/);let i=0;
+  function next(){if(i>=words.length)return;const span=document.createElement("span");span.className="word";span.textContent=words[i]+(i===words.length-1?"":" ");messageEl.appendChild(span);i++;typingTimer=setTimeout(next,115)}
+  next();
+}
+
+// A lightweight adaptation of the spiral-and-branch concept in Blossom's project.
+// Punctuation creates branch points; the English translation remains readable below.
+function drawNomaiSpiral(text){
+  nomaiSvg.innerHTML="";
+  const ns="http://www.w3.org/2000/svg";
+  const random=(min,max)=>min+Math.random()*(max-min);
+  function path(d,cls,delay=0){
+    const p=document.createElementNS(ns,"path");p.setAttribute("d",d);p.setAttribute("class","nomai-path "+cls);
+    nomaiSvg.appendChild(p);const len=p.getTotalLength();p.style.setProperty("--len",len);
+    p.style.animationDuration=random(1.25,2.05)+"s";
+    p.style.animationDelay=delay+"ms";
+  }
+
+  // Each scan gets a slightly different spiral: its centre, rotation, spacing,
+  // number of turns and branch positions vary while keeping the same visual style.
+  const cx=random(75,105),cy=random(72,96),rotation=random(-.28,.28);
+  const turns=random(3.2,4.7),spacing=random(4.3,5.5),squash=random(.48,.72);
+  let d="";
+  for(let t=.2;t<Math.PI*turns;t+=.05){
+    const r=2.5+t*spacing;
+    const a=t+rotation;
+    const x=cx+r*Math.cos(a),y=cy+r*squash*Math.sin(a);
+    d+=(t===.2?"M":"L")+x.toFixed(1)+" "+y.toFixed(1)+" ";
+  }
+  path(d,"nomai-main",0);
+
+  const sentences=text.split(/[.!?]/).map(s=>s.trim()).filter(Boolean);
+  const branchCount=Math.min(7,Math.max(3,sentences.length+Math.floor(random(0,3))));
+  for(let i=0;i<branchCount;i++){
+    const angle=random(-1.45,1.05)+(i/(branchCount-1))*random(.35,.8);
+    const sx=cx+random(63,88)*Math.cos(angle),sy=cy+random(37,55)*Math.sin(angle);
+    const ex=sx+random(72,118)*Math.cos(angle+random(.45,.95));
+    const ey=sy+random(35,72)*Math.sin(angle+random(.45,.95));
+    const mx=(sx+ex)/2,my=(sy+ey)/2;
+    const bend=random(-32,32);
+    path(`M ${sx} ${sy} Q ${mx+bend} ${my-random(12,35)} ${ex} ${ey}`,"nomai-branch",random(100,360)+i*55);
+    if(Math.random()>.18){
+      path(`M ${mx} ${my} Q ${mx+random(8,28)} ${my-random(18,42)} ${mx+random(38,66)} ${my-random(24,52)}`,"nomai-sub",random(300,650)+i*65);
+    }
+  }
+}
+
+// Brief amber scanning beams are attached to the recognised image itself.
+// Because they are children of the MindAR target, they appear to sweep across
+// the printed inscription rather than across the phone interface.
+function fireImageScan(target){
+  target.querySelectorAll(".image-scan-beam").forEach(el=>el.remove());
+  const ns="http://www.w3.org/1999/xhtml";
+  for(let i=0;i<3;i++){
+    const beam=document.createElement("a-plane");
+    const startY=.32-i*.08;
+    beam.classList.add("image-scan-beam");
+    beam.setAttribute("width","1.12");
+    beam.setAttribute("height",i===0?".012":".006");
+    beam.setAttribute("position",`0 ${startY} ${.018+i*.002}`);
+    beam.setAttribute("material",`shader: flat; color: ${i===0?"#ffd58a":"#d78b43"}; transparent: true; opacity: ${i===0?".95":".62"}; side: double`);
+    beam.setAttribute("animation__sweep",`property: position; from: 0 ${startY} ${.018+i*.002}; to: 0 ${-.32-i*.08} ${.018+i*.002}; dur: ${720+i*130}; easing: easeInOutSine; loop: 1`);
+    target.appendChild(beam);
+    setTimeout(()=>beam.remove(),1050+i*130);
+  }
+}
+function showTransmission(index){
+  const item=transmissions[index];if(!item)return;
+  activeTarget=index;clearAnimations();
+  statusEl.textContent="IMAGE RECOGNISED // DECODING";
+  titleEl.textContent=item.title;messageEl.textContent="Deciphering inscription…";
+  inscriptionPanel.classList.add("visible");drawNomaiSpiral(item.text);
+  scanFrame.classList.add("hidden");
+  hintEl.textContent="Scanning inscription surface… reconstructing text structure.";
+  decodeTimer=setTimeout(()=>{
+    statusEl.textContent="TRANSLATION COMPLETE";
+    revealWords(item.text);
+    hintEl.textContent="Inscription "+(index+1)+" of 10 decoded. Find another inscription to continue.";
+  },1650);
+}
+function showStandby(){
+  activeTarget=null;clearAnimations();inscriptionPanel.classList.remove("visible");nomaiSvg.innerHTML="";
+  statusEl.textContent=scannerStarted?"SCANNING FOR NOMAI TEXT":"SYSTEM STANDBY";
+  titleEl.textContent="Awaiting image signal";
+  messageEl.textContent=scannerStarted?"No inscription detected. Move the camera slowly across the image.":"Activate the translator, then point the camera at a Nomai inscription.";
+  hintEl.textContent="Hold the image steady in good light. Avoid glare and glossy prints.";
+  scanFrame.classList.remove("hidden");
+}
+for(let i=0;i<10;i++){
+  const target=document.getElementById("target-"+i);
+  target.addEventListener("targetFound",()=>showTransmission(i));
+  target.addEventListener("targetLost",()=>{if(activeTarget===i)showStandby()});
+}
+startButton.addEventListener("click",async()=>{
+  try{
+    statusEl.textContent="INITIALISING IMAGE ARRAY…";startButton.disabled=true;
+    await sceneEl.systems["mindar-image-system"].start();
+    scannerStarted=true;stopButton.disabled=false;statusEl.textContent="SCANNING FOR NOMAI TEXT";
+    titleEl.textContent="Translator active";messageEl.textContent="Point the camera at one of the ten printed inscriptions.";
+    hintEl.textContent="The first scan may take a few seconds while the image array loads.";
+  }catch(error){
+    console.error(error);statusEl.textContent="CAMERA INITIALISATION FAILED";titleEl.textContent="Unable to start scanner";
+    messageEl.textContent="Please allow camera access and open this page using its HTTPS GitHub Pages address.";
+    startButton.disabled=false;
+  }
+});
+stopButton.addEventListener("click",()=>{
+  sceneEl.systems["mindar-image-system"].stop();scannerStarted=false;startButton.disabled=false;stopButton.disabled=true;showStandby();
+});
+</script>
+</body>
+</html>
