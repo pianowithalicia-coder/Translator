@@ -1,0 +1,1 @@
+Place your ten final JPG/PNG target images in this folder. Compile all ten together in the order described in README.md.
