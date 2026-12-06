@@ -118,6 +118,7 @@ button:disabled{opacity:.4;cursor:default}
 // The order here MUST match the image order used to compile targets.mind.
 // Reordered to match the observed compiled target indices. The compiler's
 // sequence starts at image 5.3, then wraps around to image 1.1 at index 13.
+
 const transmissions = [
   {
     targetLabel:"11",
@@ -127,17 +128,17 @@ const transmissions = [
   {
     targetLabel:"12.1",
     title:"SOLANUM",
-    text:"Wait! There's more. I've managed to determine the location of the signal! It's coming from a solar system with a yellow dwarf star 60 light years away. The signal originates from its third planet! I wonder what they call it..."
+    text:"Wait! There's more. I've managed to determine the location of the signal! It's coming from a solar system with a yellow dwarf star 1,000 light-years away. The signal originates from its third planet! I wonder what they call it..."
   },
   {
     targetLabel:"12.2",
     title:"LAMI",
-    text:"I told you we should have explored there! My readings showed unusually high levels of flora activity!"
+    text:"I told you we should have explored there! My readings showed a spike in flora activity!"
   },
   {
     targetLabel:"13.1",
     title:"NOMAI EXPLORATION TEAM 24b6a",
-    text:"Dear unknown entity,\n\nWe apologise for not knowing your name.\n\nBy observing the feedback from the translator, we have managed to develop an alphabet that should allow you to communicate with us!"
+    text:"Dear unknown entity,\n\nWe apologise for not knowing your name.\n\nHowever, by observing the feedback from the translator, we have managed to develop an alphabet that should allow you to communicate with us!"
   },
   {
     targetLabel:"13.2",
@@ -147,32 +148,32 @@ const transmissions = [
   {
     targetLabel:"14.1",
     title:"NOMAI EXPLORATION TEAM 24b6a",
-    text:"Nice to meet you, Bogdan!\n\nWe've managed to locate the missing machine, and it appears to have landed somewhere in your environment!\n\nPlease travel to [LOCATION] to retrieve it. We hope you find it useful, and perhaps one day we might even have the opportunity to explore each other's solar systems!"
+    text:"Nice to meet you, BOGDAN!\n\nWe are delighted to have made contact with a new species! And we have great news — we've managed to locate the missing machine, and it appears to have landed somewhere in your environment!\n\nPlease travel to [LOCATION] to retrieve it. We hope you find it useful, and perhaps one day we might even have the opportunity to explore each other's solar systems!"
   },
   {
     targetLabel:"14.2",
     title:"NOMAI EXPLORATION TEAM 24b6a",
-    text:"This is our last Quantum Moon fragment… Perhaps one day we'll discover more, or find a way to travel to your solar system ourselves. Our new ship's black hole core is still under development, after all!\n\nUntil then, have a wonderful [NUMBER] seconds!"
+    text:"This is our last Quantum Moon fragment… We are certain that one day we'll discover more, or find a way to travel to your solar system ourselves! Our new ship's black hole core is still under development, after all!\n\nUntil then, have a wonderful 86,164 seconds and all the time that follows!"
   },
   {
     targetLabel:"1.1",
     title:"LAMI",
-    text:"Hey, I found a piece of machinery that doesn't seem to belong to any of our technology! I've left it in the Museum of Uncertainties, alongside that rather interesting rock Solanum found recently. I don't know why we kept only the rock in the empty room, so I thought I'd bring a few more things in!"
+    text:"Hey, I found a piece of machinery that doesn't seem to belong to any of our technology! I've left it in the Museum of Uncertainties, alongside that rather interesting rock Solanum found recently. I don't know why we kept only the rock in the empty room, so I thought I'd bring a few more things in!\n\nP.S. I also borrowed the camera from the room for my research."
   },
   {
     targetLabel:"1.2",
     title:"SOLANUM",
-    text:"Lami! That rock was identified as a fragment of the Quantum Moon! Please tell me you left the camera pointed at it..."
+    text:"Lami! That rock was identified as a fragment of the Quantum Moon! Please tell me you left a substitute camera pointed at it..."
   },
   {
     targetLabel:"1.3",
     title:"LAEVI",
-    text:"You did WHAT?"
+    text:"You did WHAT?!"
   },
   {
     targetLabel:"2",
     title:"LAMI",
-    text:"Oh... oh no. I borrowed the camera! I wanted to record what happens to that plant sample we found on our last expedition. I have a feeling it only blooms at night. I'm going to put it back immediately!"
+    text:"Oh... oh no. I wanted to record what happens to that plant sample we found on our last expedition. I have a feeling it only blooms at night. I'm going to put it back immediately!"
   },
   {
     targetLabel:"3.1",
@@ -187,7 +188,7 @@ const transmissions = [
   {
     targetLabel:"4.1",
     title:"SOLANUM",
-    text:"Wait! We still have the other three fragments in the laboratory! We collected them during the same expedition, remember? We've been studying them ever since. Perhaps we could finally put them to use! Imagine what we might learn about the Quantum Moon..."
+    text:"Wait! We still have the other three fragments in the laboratory! I found them during the same expedition, remember? We've been studying them ever since. We can finally put them to use! Imagine what we might learn about the Quantum Moon..."
   },
   {
     targetLabel:"4.2",
@@ -197,7 +198,7 @@ const transmissions = [
   {
     targetLabel:"4.3",
     title:"SOLANUM",
-    text:"If we place one of these fragments exactly where the other one was before Lami took the camera, perhaps we could send it somewhere along with a message. Whoever finds it might be able to communicate with us!"
+    text:"If we place one of these fragments exactly where the other one was before Lami took the camera, perhaps we could send it somewhere along with a message. Whoever finds it might be able to communicate with us... somehow!"
   },
   {
     targetLabel:"5.1",
@@ -217,7 +218,7 @@ const transmissions = [
   {
     targetLabel:"6",
     title:"SOLANUM",
-    text:"That sounds like quite a project! I'll take care of software development of the translator, Laevi please lead the engineering, and Lami, compile our records of communication systems and languages discovered throughout our explorations. We'll need as much data as possible to make the translator work!"
+    text:"That sounds like quite a project! I'll take care of the software development for the translator. Laevi, please lead the engineering, and Lami, compile our records of communication systems and languages discovered throughout our explorations. We'll need as much data as possible to make the translator work!\n\nUntil then, we'll send the Quantum Moon shard along with all the messages we've written so far."
   },
   {
     targetLabel:"7",
@@ -227,7 +228,7 @@ const transmissions = [
   {
     targetLabel:"8",
     title:"NOMAI EXPLORATION TEAM 24b6a",
-    text:"Dear unknown entity,\n\nIf you are reading this, then our attempt at communication has succeeded!\n\nWe are a friendly species of explorers, and we hope you will accept this device (downloadable on the phone) as a means of communicating with us. For now, it will only allow you to understand our messages, but perhaps that is a good place to begin.\n\nWe have included our previous messages so that you may understand how this all began.\n\nWe seem to have misplaced a machine, possibly created by another civilisation. We do not know where it came from. Lami discovered it in the same area where Solanum found several fragments of the Quantum Moon. We were able to send our message thanks to one of those fragments.\n\nPlease keep an eye on it! Quantum objects have a rather peculiar habit of wandering off when nobody is observing them."
+    text:"Dear unknown entity,\n\nIf you are reading this, then our attempt at (for now, one-way) communication has succeeded!\n\nWe are Nomai — a friendly species of explorers — and we hope you will accept this device as a means of communicating with us. For now, it will only allow you to understand our messages, but perhaps that is a good place to begin.\n\nWe have sent you our previous conversations along with another shard so that you may understand how all this began.\n\nWe seem to have misplaced a machine, possibly created by another civilisation. We do not know where it came from, and there is a possibility that it was sent to the same place as our messages, carried by the Quantum Moon shards.\n\nPlease keep an eye on them! Quantum objects have a rather peculiar habit of wandering off when nobody is observing them."
   },
   {
     targetLabel:"9",
@@ -237,9 +238,10 @@ const transmissions = [
   {
     targetLabel:"10",
     title:"LAEVI",
-    text:"Hello unknown entity!"
+    text:"Hello, unknown entity!"
   }
 ];
+
 const statusEl=document.getElementById("status"),titleEl=document.getElementById("message-title"),
 messageEl=document.getElementById("message"),
 startButton=document.getElementById("start-button"),stopButton=document.getElementById("stop-button"),
